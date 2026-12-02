@@ -81,26 +81,20 @@ def set_phone(update: Update, context: CallbackContext) -> int:
     context.chat_data["phone"] = update.message.contact.phone_number
     data = context.chat_data
 
-    text = f"""{data["name"]}\n{data["age"]}\n{data["phone"]}\n"""
+    text = f"""{data["name"]}\n{data["age"]}\n{data["phone"]}\n\nTasdiqlaysizmi?"""
 
     update.message.reply_photo(
         photo=data["photo_file_id"],
         caption=text,
-        reply_markup=InlineKeyboardMarkup(
-            [
-                [
-                    InlineKeyboardButton(
-                        "Tasdiqlaysizmi?", callback_data="register:confirm"
-                    )
-                ]
-            ]
-        ),
+        reply_markup=ReplyKeyboardMarkup([[KeyboardButton("Tasdiqlayman")]]),
     )
 
     return RegisterStates.CONFIRM
 
 
 def confirm(update: Update, context: CallbackContext) -> int:
+    # db save (context.chat_data)
+    update.message.reply_text("Siz muvaffaqiyatli royxatdan otdingiz")
     return ConversationHandler.END
 
 

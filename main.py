@@ -51,7 +51,9 @@ def main() -> None:
                     MessageHandler(filters=Filters.contact, callback=set_phone)
                 ],
                 RegisterStates.CONFIRM: [
-                    CallbackQueryHandler(callback=confirm, pattern="register:confirm")
+                    MessageHandler(
+                        filters=Filters.text("Tasdiqlayman"), callback=confirm
+                    )
                 ],
             },
             fallbacks=[
