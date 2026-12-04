@@ -4,13 +4,19 @@ from telegram import (
     KeyboardButton,
     InlineKeyboardMarkup,
     InlineKeyboardButton,
+    User,
 )
 from telegram.ext import CallbackContext, ConversationHandler
 
-from config import RegisterStates
+from config import RegisterStates, CHANNELS
+from utils import check_subscription, require_subscription
 
 
 def start(update: Update, context: CallbackContext) -> None:
+    if not check_subscription(update.effective_user, context):
+        require_subscription(update, context)
+        return
+
     update.message.reply_text(
         "Salom botga hush kelibsiz! \n\nbotdan foydalanish uchun ro'yxatdan o'tish tugmasini bosing.",
         reply_markup=ReplyKeyboardMarkup(
@@ -19,7 +25,18 @@ def start(update: Update, context: CallbackContext) -> None:
     )
 
 
+def check_subscription_handler(update: Update, context: CallbackContext) -> None:
+    if check_subscription(update.effective_user, context):
+        update.callback_query.answer("siz botdan foydalanasangiz boladi.")
+    else:
+        update.callback_query.message.reply_text("kanallarga azo boling")
+
+
 def start_register(update: Update, context: CallbackContext) -> int:
+    if not check_subscription(update.effective_user, context):
+        require_subscription(update, context)
+        return
+
     context.chat_data.clear()
     update.message.reply_text(
         "Ismingiz?",

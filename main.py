@@ -18,6 +18,7 @@ from handlers import (
     set_phone,
     confirm,
     cancel_register,
+    check_subscription_handler,
 )
 
 
@@ -26,6 +27,9 @@ def main() -> None:
     dispatcher = updater.dispatcher
 
     dispatcher.add_handler(CommandHandler("start", start))
+    dispatcher.add_handler(
+        CallbackQueryHandler(check_subscription_handler, pattern="check_subscription")
+    )
 
     dispatcher.add_handler(
         handler=ConversationHandler(
